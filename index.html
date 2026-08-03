@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Smart Manager</h1>
+            <p>Günlük görevlerinizi verimli bir şekilde düzenleyin.</p>
+        </div>
+        <button 
+        class="theme-toggle"
+        aria-label="Toggle theme"
+        >
+        🌙
+        </button>                           
+    </header>
+    <main class="main">
+        <section class="new-task-section">
+
+            <button type="button" class="new-task-button">
+                + Yeni Görev
+            </button>
+
+            <div class="task-form-container">
+                <h2>Yeni Görev Ekle</h2>
+
+                <form class="task-form" id="task-form">
+
+                    <div class="form-group">
+                        <label for="task-title">Görev Adı</label>
+                        <input
+                        type="text"
+                        id="task-title"
+                        placeholder="Örn: Javascript çalış"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-category">Kategori</label>
+                        <select id="task-category">
+                            <option>Yazılım</option>
+                            <option>Eğitim</option>
+                            <option>Kişisel</option>
+                            <option>İş</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Öncelik</label>
+                        <select id="task-priority">
+                            <option>Düşük</option>
+                            <option selected>Orta</option>
+                            <option>Yüksek</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-date">Tarih</label>
+                        <input type="date" id="task-date">
+                    </div>
+
+                    <button 
+                    type="submit" 
+                    class="submit-task-button"
+                    id="submit-task-button"
+                    >
+                        Görevi Kaydet
+                    </button>
+                </form>
+            </div>
+        </section>
+        <section class="search-section">
+
+            <input
+            type="text"
+            class="search-input"
+            placeholder="Search tasks..."
+            >
+        </section>
+        <section class="filter-section">
+
+            <button class="filter-button active">
+                Hepsi
+            </button>
+            <button class="filter-button">
+                Devam eden
+            </button>
+            <button class="filter-button">
+                Tamamlanan
+            </button>
+
+        </section>
+        <section class="progress-section">
+            <div class="progress-header">
+                <h2>İlerleme</h2>
+                <span class="progress-percentage">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </section>
+        <section class="task-list-section">
+
+            <div class="task-list-header">
+                <h2>Görevler</h2>
+            </div>
+
+            <ul class="task-list">
+                <li class="empty-state">
+                    Henüz görev yok. İlk görevinizi ekleyin!
+                </li>
+            </ul>
+        </section>
+
+    </main>
+    
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
