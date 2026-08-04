@@ -1,10 +1,19 @@
 //Select elements
 const newTaskButton = document.querySelector(".new-task-button");
-const taskFormContainer = document.querySelector(".task-form-container");
+//Modal elements
+const taskModal = document.querySelector(".task-modal");
+const closeModalButton = document.querySelector(".close-modal-button");
 
-//Open/close task form
-newTaskButton.addEventListener("click", () => {
-    taskFormContainer.classList.toggle("show");
+//Open modal
+newTaskButton.addEventListener("click", () =>{
+    taskModal.classList.add("show");
+
+    taskTitleInput.focus();
+});
+
+//Close modal 
+closeModalButton.addEventListener("click", () => {
+    taskModal.classList.remove("show");
 });
 
 //Form elements
@@ -155,6 +164,8 @@ taskForm.addEventListener("submit", (event) => {
     updateProgress();
 
     taskTitleInput.value = "";
+
+    taskModal.classList.remove("show");
 
 });
 

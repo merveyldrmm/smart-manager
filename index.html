@@ -27,54 +27,7 @@
             <button type="button" class="new-task-button">
                 + Yeni Görev
             </button>
-
-            <div class="task-form-container">
-                <h2>Yeni Görev Ekle</h2>
-
-                <form class="task-form" id="task-form">
-
-                    <div class="form-group">
-                        <label for="task-title">Görev Adı</label>
-                        <input
-                        type="text"
-                        id="task-title"
-                        placeholder="Örn: Javascript çalış"
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="task-category">Kategori</label>
-                        <select id="task-category">
-                            <option>Yazılım</option>
-                            <option>Eğitim</option>
-                            <option>Kişisel</option>
-                            <option>İş</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="task-priority">Öncelik</label>
-                        <select id="task-priority">
-                            <option>Düşük</option>
-                            <option selected>Orta</option>
-                            <option>Yüksek</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="task-date">Tarih</label>
-                        <input type="date" id="task-date">
-                    </div>
-
-                    <button 
-                    type="submit" 
-                    class="submit-task-button"
-                    id="submit-task-button"
-                    >
-                        Görevi Kaydet
-                    </button>
-                </form>
-            </div>
+         
         </section>
         <section class="search-section">
 
@@ -121,6 +74,71 @@
         </section>
 
     </main>
+
+    <div class="task-modal">
+        
+        <div class="task-modal-content">
+            
+            <div class="task-modal-header">
+                <h2>Yeni Görev Ekle</h2>
+
+                <button
+                type="button"
+                class="close-modal-button"
+                aria-label="Close modal"
+                >
+                   ✕
+                </button>
+            </div>
+
+            <form class="task-form" id="task-form">
+
+                <div class="form-group">
+                    <label for="task-title">Görev Adı</label>
+
+                    <input
+                    type="text"
+                    id="task-title"
+                    placeholder="Örn: JavaScript çalış."
+                    >
+
+                </div>
+
+                <div class="form-group">
+                    <label for="task-category">Kategori</label>
+
+                    <select id="task-category">
+                        <option>Yazılım</option>
+                        <option>Eğitim</option>
+                        <option>Kişisel</option>
+                        <option>İş</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-priority">Öncelik</label>
+
+                    <select id="task-priority">
+                        <option>Düşük</option>
+                        <option selected>Orta</option>
+                        <option>Yüksek</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-date">Tarih</label>
+
+                    <input type="date" id="task-date">
+                </div>
+
+                <button type="submit" class="submit-task-button">
+                    Görevi Kaydet
+                </button>
+
+            </form>
+            
+        </div>
+    </div>
     
 
     <script src="script.js">
