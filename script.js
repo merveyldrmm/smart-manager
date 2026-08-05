@@ -20,6 +20,7 @@ closeModalButton.addEventListener("click", () => {
 const taskForm = document.getElementById("task-form");
 const taskTitleInput = document.getElementById("task-title");
 const taskList = document.querySelector(".task-list");
+const searchInput = document.querySelector(".search-input");
 
 //Progress elements
 const progressFill = document.querySelector(".progress-fill");
@@ -139,6 +140,28 @@ function updateProgress () {
     progressPercentage.textContent = `${percentage}%`;
 }
 
+//Filter tasks by search
+function filterTasks() {
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    const taskItems = document.querySelectorAll(".task-item");
+
+    taskItems.forEach((taskItem) => {
+        const title = taskItem 
+        .querySelector(".task-title")
+        .textContent
+        .toLocaleLowerCase();
+
+        if (title.includes(searchText)) {
+            taskItem.style.display = "flex";
+        } 
+        else {
+            taskItem.style.display = "none";
+        }
+    });
+}
+
+
 // Add new task
 taskForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -168,6 +191,9 @@ taskForm.addEventListener("submit", (event) => {
     taskModal.classList.remove("show");
 
 });
+
+//Search while typing
+searchInput.addEventListener("input", filterTasks);
 
 //Initialize app
 loadTasks();
