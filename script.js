@@ -4,6 +4,8 @@ const newTaskButton = document.querySelector(".new-task-button");
 const taskModal = document.querySelector(".task-modal");
 const closeModalButton = document.querySelector(".close-modal-button");
 
+//Theme button
+const themeToggle = document.querySelector(".theme-toggle");
 //Open modal
 newTaskButton.addEventListener("click", () =>{
     taskModal.classList.add("show");
@@ -21,6 +23,10 @@ const taskForm = document.getElementById("task-form");
 const taskTitleInput = document.getElementById("task-title");
 const taskList = document.querySelector(".task-list");
 const searchInput = document.querySelector(".search-input");
+const filterButtons = document.querySelectorAll(".filter-button");
+
+//Current filter
+let currentFilter = "all";
 
 //Progress elements
 const progressFill = document.querySelector(".progress-fill");
@@ -122,6 +128,32 @@ function loadTasks() {
     }
 }
 
+//Apply saved theme
+function loadTheme() {
+    const savedTheme = localStorage.getItem("smartManagerTheme");
+
+    if(savedTheme === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "☀️";
+    }
+}
+
+// Toggle theme 
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    if (isDark) {
+        localStorage.setItem("smartManagerTheme", "dark");
+        themeToggle.textContent = "☀️";
+    }
+    else {
+        localStorage.setItem("smartManagerTheme", "light");
+        themeToggle.textContent = "🌙";
+    }
+});
+
 //Update progress
 function updateProgress () {
     const allTasks = document.querySelectorAll(".task-item");
@@ -140,22 +172,38 @@ function updateProgress () {
     progressPercentage.textContent = `${percentage}%`;
 }
 
-//Filter tasks by search
+// Filter tasks
 function filterTasks() {
     const searchText = searchInput.value.toLowerCase().trim();
 
     const taskItems = document.querySelectorAll(".task-item");
 
     taskItems.forEach((taskItem) => {
-        const title = taskItem 
-        .querySelector(".task-title")
-        .textContent
-        .toLocaleLowerCase();
+        const title = taskItem
+            .querySelector(".task-title")
+            .textContent
+            .toLowerCase();
 
-        if (title.includes(searchText)) {
+        const isCompleted = taskItem.classList.contains("completed");
+
+        // Search control
+        const matchesSearch = title.includes(searchText);
+
+        // Filter control
+        let matchesFilter = true;
+
+        if (currentFilter === "active") {
+            matchesFilter = !isCompleted;
+        }
+
+        if (currentFilter === "completed") {
+            matchesFilter = isCompleted;
+        }
+
+        // Show / hide task
+        if (matchesSearch && matchesFilter) {
             taskItem.style.display = "flex";
-        } 
-        else {
+        } else {
             taskItem.style.display = "none";
         }
     });
@@ -195,5 +243,37 @@ taskForm.addEventListener("submit", (event) => {
 //Search while typing
 searchInput.addEventListener("input", filterTasks);
 
+//Filter button event
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+        //Remove active class from all butons
+        filterButtons.forEach((btn) => {
+            btn.classList.remove("active");
+        });
+
+        //Add active class to clicked button
+        button.classList.add("active");
+
+        const buttonText = button.textContent.trim();
+
+        if(buttonText === "Hepsi") {
+            currentFilter = "all";
+        }
+
+        if(buttonText === "Devam eden") {
+            currentFilter = "active";
+        }
+
+        if(buttonText === "Tamamlanan") {
+            currentFilter = "completed";
+        }
+
+        filterTasks();
+    });
+});
+
 //Initialize app
+loadTasks();
+loadTheme();
 loadTasks();
